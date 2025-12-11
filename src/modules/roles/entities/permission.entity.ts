@@ -1,0 +1,31 @@
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToMany,
+  Index,
+} from 'typeorm';
+import { BaseEntity } from '../../../common/entities/base.entity';
+import { Role } from './role.entity';
+
+@Entity('permissions')
+export class Permission extends BaseEntity {
+  @PrimaryGeneratedColumn('uuid')
+  id: string;
+
+  @Column({ unique: true })
+  @Index()
+  name: string;
+
+  @Column({ nullable: true })
+  description: string;
+
+  @Column()
+  resource: string;
+
+  @Column()
+  action: string;
+
+  @ManyToMany(() => Role, (role) => role.permissions)
+  roles: Role[];
+}
